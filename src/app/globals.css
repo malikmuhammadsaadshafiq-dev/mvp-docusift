@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #09090b;
+  --bg-raised: #18181b;
+  --bg-hover: #27272a;
+  --bg-active: #3f3f46;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+  --border-default: #27272a;
+  --border-strong: #3f3f46;
+  --accent: #22d3ee;
+  --accent-hover: #06b6d4;
+  --color-error: #e5484d;
+  --color-success: #30a46c;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-[#09090b] text-cyan-50;
+    font-family: 'JetBrains Mono', monospace;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  
+  ::selection {
+    background: rgba(34, 211, 238, 0.25);
+  }
+  
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-default);
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--bg-base);
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fadeIn 0.15s ease-out;
+  }
+  
+  .slide-in-from-bottom-2 {
+    animation: slideInBottom 0.15s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInBottom {
+  from { 
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+  25% { text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff; }
+  50% { text-shadow: 2px -2px #ff00ff, -2px 2px #00ffff; }
+  100% { text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+}
+
+@keyframes neonPulse {
+  0%, 100% { box-shadow: 0 0 5px #0ff, 0 0 20px #0ff; }
+  50% { box-shadow: 0 0 10px #0ff, 0 0 40px #0ff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
